@@ -17,7 +17,7 @@ class SourceValidator
   NOTE_TYPES = %w[concept numerical-method paper-note experiment research-log short-note seminar].freeze
   SLUG = /\A[a-z0-9]+(?:-[a-z0-9]+)*\z/
   FRONT_MATTER = /\A---\r?\n(.*?)^---\r?(?:\n|\z)/m
-  SKIP_DIRECTORIES = %w[archive assets docs node_modules templates tools vendor].freeze
+  SKIP_DIRECTORIES = %w[archive assets docs nla node_modules templates tools vendor].freeze
 
   attr_reader :errors
 

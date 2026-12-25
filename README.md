@@ -119,6 +119,7 @@ archives/, start-here/  Existing navigation routes
 templates/              Eight reusable authoring templates; excluded from deployment
 docs/                   Committed preservation and legacy URL manifests
 archive/                Preserved historical files; excluded from deployment
+nla/                    C++20 library, tests and experiments for the Trefethen series; not deployed
 tools/                  Preview, source validation, revision records, build and HTML checks
 .github/workflows/      One PR validation and Pages deployment workflow
 ```
