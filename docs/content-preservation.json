@@ -6,9 +6,9 @@
     {
       "original_path": "_posts/2025-07-18-ieee754-errors-and-algorithms.md",
       "current_path": "_posts/2025-07-18-ieee754-errors-and-algorithms.md",
-      "body_sha256": "ba5ad6e9b99b9668ae5b2e44315675c2e9cccea6e976a96662dba0f96b26b7bb",
+      "body_sha256": "f2b9f6fb9e3ccc90a64942ad1c07ab5156f5041382c28c9cce1717a9029de16e",
       "original_file_sha256": "41a76bc926b165ce9e57846a60c329914fca7747c208ab24e4d437d8272f277f",
-      "body_lf_sha256": "ba5ad6e9b99b9668ae5b2e44315675c2e9cccea6e976a96662dba0f96b26b7bb",
+      "body_lf_sha256": "f2b9f6fb9e3ccc90a64942ad1c07ab5156f5041382c28c9cce1717a9029de16e",
       "revision_history": [
         {
           "date": "2026-09-11",
@@ -27,9 +27,15 @@
           "previous_commit": "b2adc4f2406ebb6d88925c612a5bfb530bc75152",
           "body_sha256": "8b21c8e05e48a310920381ce1fa59c1a1155949f12404a4b23d9f7a1034b5e01",
           "body_lf_sha256": "8b21c8e05e48a310920381ce1fa59c1a1155949f12404a4b23d9f7a1034b5e01"
+        },
+        {
+          "date": "2026-12-25",
+          "previous_commit": "ef68833b4de214352e959018a148f0da18e5a25a",
+          "body_sha256": "ba5ad6e9b99b9668ae5b2e44315675c2e9cccea6e976a96662dba0f96b26b7bb",
+          "body_lf_sha256": "ba5ad6e9b99b9668ae5b2e44315675c2e9cccea6e976a96662dba0f96b26b7bb"
         }
       ],
-      "revision_note": "2026-09-11: User-requested A/B/C pruning; preserve core proofs, assumptions and code; flag mathematical issues in place without completing new study content. See STUDY-REVIEW.md and study-review/section-decisions.md. 2026-09-20: User-requested English translation of Korean prose and review annotations. Mathematical expressions, URLs, metadata, correction status, and executable code preserved; three Korean MATLAB comments translated in the CG note. 2026-12-25: Resolve the nine review annotations: correct the representation, error definitions, absorption condition, cancellation example, Kahan/TwoSum, Neumaier, and superaccumulator text and code. See STUDY-REVIEW.md."
+      "revision_note": "2026-09-11: User-requested A/B/C pruning; preserve core proofs, assumptions and code; flag mathematical issues in place without completing new study content. See STUDY-REVIEW.md and study-review/section-decisions.md. 2026-09-20: User-requested English translation of Korean prose and review annotations. Mathematical expressions, URLs, metadata, correction status, and executable code preserved; three Korean MATLAB comments translated in the CG note. 2026-12-25: Resolve the nine review annotations: correct the representation, error definitions, absorption condition, cancellation example, Kahan/TwoSum, Neumaier, and superaccumulator text and code. See STUDY-REVIEW.md. 2026-12-25: Add worked examples and a method comparison: bit fields, representation error, truncation against rounding, overflow in a norm, absorption checks, nonassociativity, TwoSum, a Neumaier trace, superaccumulator calls, and a summation experiment."
     },
     {
       "original_path": "_posts/2026-01-10-epsilon-optimal-cost-scaling-mcmf.md",
