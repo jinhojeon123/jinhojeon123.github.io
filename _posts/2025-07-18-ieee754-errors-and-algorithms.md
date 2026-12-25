@@ -32,6 +32,35 @@ Let $s$ be the sign bit, $E$ the stored (biased) exponent field, $f$ the fractio
 
 The implicit leading bit is 1 for normal numbers and 0 for subnormal numbers. Subnormal numbers use the exponent $1-\text{bias}$, not $0-\text{bias}$, so they have the same spacing as the smallest normal numbers.
 
+**Example by hand.** In binary, $6.25=110.01_2=1.1001_2\times2^2$. In binary64 the sign bit is 0, the exponent field is $E=2+1023=1025$, and the fraction field is $1001$ followed by 48 zeros.
+
+The same fields can be read from Python:
+
+```python
+import struct
+
+def fields(x: float) -> tuple[int, int, int]:
+    bits = struct.unpack('>Q', struct.pack('>d', x))[0]
+    return bits >> 63, (bits >> 52) & 0x7FF, bits & ((1 << 52) - 1)
+
+for x in (6.25, 0.1, -0.0, 5e-324, float('inf'), float('nan')):
+    s, E, f = fields(x)
+    print(f"{x!r:>7}  s={s}  E={E:4d}  f={f:013x}")
+```
+
+```text
+   6.25  s=0  E=1025  f=9000000000000
+    0.1  s=0  E=1019  f=999999999999a
+   -0.0  s=1  E=   0  f=0000000000000
+ 5e-324  s=0  E=   0  f=0000000000001
+    inf  s=0  E=2047  f=0000000000000
+    nan  s=0  E=2047  f=8000000000000
+```
+
+The 13 hexadecimal digits of $f$ are its 52 bits. The repeating pattern `999...` in $0.1$ is cut and rounded to `a`, because $0.1$ has no finite binary expansion. The number `5e-324` is $2^{-1074}$, the smallest positive subnormal number.
+
+Special values also compare differently: `-0.0 == 0.0` is true, and `nan == nan` is false. Use `math.isnan` to test for NaN.
+
 ### 1.2 binary32 and binary64
 
 | Format | Total | Sign | Exponent | Fraction | $p$ | Bias | Normal exponents |
@@ -68,6 +97,33 @@ $$
 
 Below the normal range this relative bound can fail. There the absolute error is at most half the subnormal spacing, which is $2^{-1075}$ for binary64.
 
+**Example.** `Fraction` stores a float exactly, so the relative error can be computed exactly and rounded only for printing:
+
+```python
+from fractions import Fraction
+
+u = Fraction(1, 2**53)
+
+def show_error(name: str, exact: Fraction) -> None:
+    stored = Fraction(float(exact))  # float() rounds to nearest, ties to even
+    relative = abs(exact - stored) / exact
+    print(f"{name:<13} relative error = {float(relative):.2e} = {float(relative / u):.2g} u")
+
+show_error("0.1", Fraction(1, 10))
+show_error("1/3", Fraction(1, 3))
+show_error("0.5", Fraction(1, 2))
+show_error("1.5 * 2^-1074", Fraction(3, 2**1075))
+```
+
+```text
+0.1           relative error = 5.55e-17 = 0.5 u
+1/3           relative error = 5.55e-17 = 0.5 u
+0.5           relative error = 0.00e+00 = 0 u
+1.5 * 2^-1074 relative error = 3.33e-01 = 3e+15 u
+```
+
+The first two errors are below $u$, and $0.5$ is stored exactly. The last value is in the subnormal range. Its absolute error is only $2^{-1075}$, but its relative error is $1/3$, far above $u$.
+
 ### 2.2 Error types and exceptions
 
 - **Truncation (approximation) error:** the error from replacing an infinite process or a continuous problem by a finite one, such as cutting off a Taylor series or replacing a derivative by a difference quotient. It is present even in exact arithmetic.
@@ -77,6 +133,56 @@ Below the normal range this relative bound can fail. There the absolute error is
 - **Error magnification:** an existing error grows because the problem is ill-conditioned. If $x$ and $y$ have relative errors at most $\delta$, the exact difference of the perturbed values has relative error at most $\delta\,(|x|+|y|)/|x-y|$ for $x\ne y$. This is a property of the problem, not of the rounding in the subtraction.
 
 The total computational error combines these sources. An iterative method, for example, has a truncation error from stopping after finitely many steps and a rounding error from each step. An unstable algorithm can also magnify rounding errors when the problem itself is well-conditioned.
+
+**Example: truncation against rounding.** Approximate $f'(1)$ for $f(x)=e^x$ by $(f(1+h)-f(1))/h$. The truncation error is about $\tfrac h2|f''(1)|$, which shrinks with $h$. The rounding errors in the two function values are divided by $h$, so their contribution is of order $u|f(1)|/h$, which grows as $h$ shrinks.
+
+```python
+import math
+
+for i in (1, 4, 7, 8, 9, 12, 15, 16):
+    h = 10.0**-i
+    quotient = (math.exp(1.0 + h) - math.exp(1.0)) / h
+    print(f"h = 1e-{i:02d}  relative error = {abs(quotient - math.e) / math.e:.1e}")
+```
+
+```text
+h = 1e-01  relative error = 5.2e-02
+h = 1e-04  relative error = 5.0e-05
+h = 1e-07  relative error = 5.1e-08
+h = 1e-08  relative error = 2.4e-09
+h = 1e-09  relative error = 7.9e-08
+h = 1e-12  relative error = 1.6e-04
+h = 1e-15  relative error = 1.4e-01
+h = 1e-16  relative error = 1.0e+00
+```
+
+The total error is smallest near $h\approx\sqrt u\approx10^{-8}$, where the two parts are of similar size. For $h=10^{-16}$, $1+h$ rounds to 1 and the quotient is 0.
+
+**Example: avoidable overflow and underflow.** The result of $\sqrt{x^2+y^2}$ can be representable when $x^2$ is not. Dividing by the larger magnitude first avoids the problem:
+
+```python
+import math
+
+def norm_naive(x: float, y: float) -> float:
+    return math.sqrt(x * x + y * y)
+
+def norm_scaled(x: float, y: float) -> float:
+    m = max(abs(x), abs(y))
+    if m == 0.0:
+        return 0.0
+    return m * math.sqrt((x / m)**2 + (y / m)**2)
+
+for x, y in ((3.0, 4.0), (3e200, 4e200), (3e-200, 4e-200)):
+    print(f"x = {x:g}, y = {y:g}: naive = {norm_naive(x, y):g}, scaled = {norm_scaled(x, y):g}")
+```
+
+```text
+x = 3, y = 4: naive = 5, scaled = 5
+x = 3e+200, y = 4e+200: naive = inf, scaled = 5e+200
+x = 3e-200, y = 4e-200: naive = 0, scaled = 5e-200
+```
+
+In the second case $x^2$ overflows to infinity. In the third it underflows to zero. In practice, use the library function `math.hypot`, or `std::hypot` in C++.
 
 #### Absorption
 
@@ -89,6 +195,28 @@ So $|y|\le\tfrac14\operatorname{ulp}(x)$ is sufficient in every case. The thresh
 
 - For $x=2^{53}$ and $y=2$, $|x-y|>2^{52}$, but $x+y=2^{53}+2$ is representable and differs from $x$.
 - For $x=1$ and $y=2^{-53}$, $|x-y|<1$, but $fl(x+y)=1$.
+
+The two examples and the exception at a power of two can be checked directly:
+
+```python
+import math
+
+print(math.ulp(2.0**53), math.ulp(1.0) == 2.0**-52)
+print(2.0**53 + 1.0 == 2.0**53)    # tie, last bit of x is 0: absorbed
+print(2.0**53 + 2.0 == 2.0**53)    # one ulp: not absorbed
+print(1.0 + 2.0**-53 == 1.0)       # half an ulp, same sign: absorbed
+print(1.0 - 2.0**-53 == 1.0)       # half an ulp, opposite sign: not absorbed
+print(1.0 - 2.0**-54 == 1.0)       # quarter of an ulp, opposite sign: absorbed
+```
+
+```text
+2.0 True
+True
+False
+True
+False
+True
+```
 
 #### Loss of significance
 
@@ -183,6 +311,22 @@ print((a + b) + c)  # prints 3.14
 print(a + (b + c))  # prints 0.0
 ```
 
+In the second line, $c$ is absorbed: $\operatorname{ulp}(10^{20})=16384$, so $b+c$ rounds to $b$ and $a+b=0$. In the first line the large terms cancel exactly before $c$ is added.
+
+The effect does not need extreme values:
+
+```python
+print((0.1 + 0.2) + 0.3)
+print(0.1 + (0.2 + 0.3))
+```
+
+```text
+0.6000000000000001
+0.6
+```
+
+For this reason a parallel sum, which groups the terms differently from a serial loop, can return a different result for the same data.
+
 ## 3. Precision Algorithms
 
 ### TwoSum and Kahan summation
@@ -197,7 +341,19 @@ def two_sum(a: float, b: float) -> tuple[float, float]:
     z = s - a
     e = (a - (s - z)) + (b - z)
     return s, e
+
+print(two_sum(1e16, 1.0))
+print(two_sum(1.0, 1e16))
 ```
+
+```text
+(1e+16, 1.0)
+(1e+16, 1.0)
+```
+
+The rounded sum loses the 1, and the second output recovers it, in either order of the arguments.
+
+Kahan summation feeds the recovered error into the next step:
 
 ```python
 def kahan_sum(x: list[float]) -> float:
@@ -210,6 +366,8 @@ def kahan_sum(x: list[float]) -> float:
         t = total
     return t
 ```
+
+In real arithmetic `c` is always 0. A C++ compiler that is allowed to use real-number algebra, for example with GCC's or Clang's `-ffast-math`, may therefore remove the correction. Compile this code without that option.
 
 Let $s=\sum_{i=1}^n x_i$ be the exact sum and $\hat s$ the returned value. The inputs are finite, no operation overflows, and rounding is to nearest with unit roundoff $u$. The **absolute** error satisfies
 
@@ -244,6 +402,17 @@ def neumaier_sum(x: list[float]) -> float:
         t = total
     return t + c
 ```
+
+**Example by hand.** For `[1.0, 1e100, 1.0, -1e100]`:
+
+| `x_ele` | `total` | Branch | Added to `c` | `c` |
+|---|---|---|---|---|
+| 1 | 1 | `else` | 0 | 0 |
+| $10^{100}$ | $10^{100}$ | `else` | 1 (from `t`) | 1 |
+| 1 | $10^{100}$ | `if` | 1 (from `x_ele`) | 2 |
+| $-10^{100}$ | 0 | `if` | 0 | 2 |
+
+The result is `t + c` $=0+2=2$. Kahan summation returns 0 because it loses both ones. Its correction recovers only the lost part of the new term, so the first 1, which was in `t`, is gone after the second step. The second 1 is recovered, but it is then combined with $-10^{100}$ and absorbed.
 
 With round to nearest and no overflow, each bracketed correction equals the rounding error of `t + x_ele` exactly. If every partial sum is exact, as for small integers, then every correction is 0. Rounding errors remain in the accumulation of `c` and in the final `t + c`.
 
@@ -357,7 +526,91 @@ The return contract is:
 - **NaN:** returned if any input is NaN, or if both $+\infty$ and $-\infty$ occur. Otherwise an infinite input gives the infinity of that sign.
 - **Zero:** an exact sum of zero, including an empty list, returns `+0.0`. This differs from IEEE 754 addition when every input is `-0.0`.
 
+A few calls show the contract:
+
+```python
+tiny = 5e-324
+largest = 1.7976931348623157e308
+
+print(superacc([1e100, 1e50, 1.0, -1e50, -1e100]))
+print(superacc([largest, largest, -largest]))  # a running sum would overflow
+print(superacc([1.0, 2.0**-53]))               # tie, rounds to even
+print(superacc([1.0, 2.0**-53, tiny]))         # just above the tie, rounds up
+print(superacc([math.inf, 1.0]), superacc([math.inf, -math.inf]))
+```
+
+```text
+1.0
+1.7976931348623157e+308
+1.0
+1.0000000000000002
+inf nan
+```
+
 The counters are exact because Python integers have no fixed width. In C++, a signed 64-bit counter is safe for fewer than $2^{62}$ inputs, carries included, and the final carry needs space above bin 2097.
+
+### Comparison
+
+| Method | Work per term | Bound on the absolute error |
+|---|---|---|
+| Left to right | 1 addition | $\left((n-1)u+O(n^2u^2)\right)\sum\lvert x_i\rvert$ |
+| Kahan | 4 additions | $\left(3u+O(nu^2)\right)\sum\lvert x_i\rvert$ |
+| Neumaier | 4 additions, 1 comparison | $u\lvert s\rvert+\gamma_{n-1}^2\sum\lvert x_i\rvert$ |
+| Superaccumulator | up to 53 counter updates | one rounding of the exact sum |
+
+The experiment uses the functions defined above. The exact sum is computed with `Fraction`:
+
+```python
+import random
+from fractions import Fraction
+
+def naive_sum(x: list[float]) -> float:
+    t = 0.0
+    for x_ele in x:
+        t += x_ele
+    return t
+
+rng = random.Random(0)
+positive = [rng.random() for _ in range(100_000)]
+wide = [rng.random() * 10.0**rng.randint(-12, 12) for _ in range(20_000)]
+cancelling = wide + [-v for v in wide] + [1.0]  # exact sum is 1
+rng.shuffle(cancelling)
+
+cases = {
+    "0.1, 100000 times": [0.1] * 100_000,
+    "random in [0, 1)": positive,
+    "random, sum is 1": cancelling,
+    "1, 1e100, 1, -1e100": [1.0, 1e100, 1.0, -1e100],
+    "1e100, 1e50, 1, ...": [1e100, 1e50, 1.0, -1e50, -1e100],
+}
+
+print(f"{'relative error':<20} {'kappa':>7} {'naive':>8} {'Kahan':>8} {'Neumaier':>8} {'superacc':>8}")
+for name, x in cases.items():
+    exact = sum(map(Fraction, x))
+    kappa = sum(abs(Fraction(v)) for v in x) / abs(exact)
+    errors = [
+        float(abs(Fraction(method(x)) - exact) / abs(exact))
+        for method in (naive_sum, kahan_sum, neumaier_sum, superacc)
+    ]
+    print(f"{name:<20} {float(kappa):7.0e} " + " ".join(f"{e:8.1e}" for e in errors))
+```
+
+```text
+relative error         kappa    naive    Kahan Neumaier superacc
+0.1, 100000 times      1e+00  1.9e-12  5.6e-17  5.6e-17  5.6e-17
+random in [0, 1)       1e+00  1.8e-15  3.3e-17  3.3e-17  3.3e-17
+random, sum is 1       9e+14  2.7e-02  1.2e-04  0.0e+00  0.0e+00
+1, 1e100, 1, -1e100   1e+100  1.0e+00  1.0e+00  0.0e+00  0.0e+00
+1e100, 1e50, 1, ...   2e+100  1.0e+00  1.0e+00  1.0e+00  0.0e+00
+```
+
+These are single data sets, while the bounds describe the worst case, so an observed error can be much smaller than its bound.
+
+- **$\kappa=1$:** Kahan and Neumaier already reach the accuracy of one final rounding. More work brings no visible gain here.
+- **Random terms with sum 1:** with $\kappa\approx9\times10^{14}$, Kahan summation keeps only about four correct digits, while Neumaier summation returns the exact sum in this run.
+- **Hand-made cases:** these separate the methods completely. In the last one, only the superaccumulator is correct.
+
+`naive_sum` is written as a loop on purpose. Since Python 3.12, the built-in `sum` uses a more accurate algorithm for floats. Python's `math.fsum` returns a correctly rounded sum on common platforms and is the practical choice when that accuracy is needed.
 
 ## Review references
 
