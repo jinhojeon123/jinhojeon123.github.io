@@ -9,6 +9,7 @@ published: false
 date: 2026-09-11 00:00:00 +0900
 categories: [Mathematics]
 tags: [analysis, folland]
+description: "Seminar outline for Folland §11.1: locally compact groups, translations, and the existence of Haar measure constructed from a positive linear functional."
 note_type: seminar
 series: folland-seminar
 series_order: 43

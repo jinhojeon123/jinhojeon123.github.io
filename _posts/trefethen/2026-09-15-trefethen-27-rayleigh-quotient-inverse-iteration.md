@@ -9,6 +9,7 @@ published: false
 date: 2026-09-15 00:00:00 +0900
 categories: [Numerical Methods]
 tags: [numerical-linear-algebra, cpp, trefethen-bau, rayleigh-quotient-inverse]
+description: "Trefethen–Bau Lecture 27 outline: the Rayleigh quotient, inverse iteration, Rayleigh quotient iteration, and shift choice, with planned C++ versions."
 note_type: numerical-method
 series: trefethen-nla
 series_order: 27

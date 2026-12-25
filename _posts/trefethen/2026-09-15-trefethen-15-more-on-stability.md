@@ -9,6 +9,7 @@ published: false
 date: 2026-09-15 00:00:00 +0900
 categories: [Numerical Methods]
 tags: [numerical-linear-algebra, cpp, trefethen-bau, more-on-stability]
+description: "Trefethen–Bau Lecture 15 outline: whether stable steps compose into a stable algorithm and the scope of backward stability, with planned experiments."
 note_type: numerical-method
 series: trefethen-nla
 series_order: 15

@@ -9,6 +9,7 @@ published: false
 date: 2026-09-15 00:00:00 +0900
 categories: [Numerical Methods]
 tags: [numerical-linear-algebra, cpp, trefethen-bau, stability-of-householder]
+description: "Trefethen–Bau Lecture 16 outline: backward stability of Householder QR, errors in computed Q and R versus their product, and planned C++ diagnostics."
 note_type: numerical-method
 series: trefethen-nla
 series_order: 16

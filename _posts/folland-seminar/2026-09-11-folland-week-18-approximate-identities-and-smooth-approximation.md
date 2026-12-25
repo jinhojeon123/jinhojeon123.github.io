@@ -9,6 +9,7 @@ published: false
 date: 2026-09-11 00:00:00 +0900
 categories: [Mathematics]
 tags: [analysis, folland]
+description: "Seminar outline for Folland §8.2: approximate identities, continuity of translation in Lp, smooth compactly supported approximation, and Schwartz space."
 note_type: seminar
 series: folland-seminar
 series_order: 18

@@ -9,6 +9,7 @@ published: false
 date: 2026-09-15 00:00:00 +0900
 categories: [Numerical Methods]
 tags: [numerical-linear-algebra, cpp, trefethen-bau, computing-the-svd]
+description: "Trefethen–Bau Lecture 31 outline: SVD by Householder bidiagonalization and a bidiagonal stage, and why forming the Gram matrix squares the condition number."
 note_type: numerical-method
 series: trefethen-nla
 series_order: 31

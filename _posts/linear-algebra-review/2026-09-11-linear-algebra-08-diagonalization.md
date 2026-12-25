@@ -9,6 +9,7 @@ published: false
 date: 2026-09-11 00:00:00 +0900
 categories: [Mathematics]
 tags: [linear-algebra]
+description: "Linear algebra review outline: diagonalization, similarity as a change of basis, conditions for an eigenbasis, and the case of distinct eigenvalues."
 note_type: concept
 series: linear-algebra-review
 series_order: 9

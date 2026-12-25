@@ -9,6 +9,7 @@ published: false
 date: 2026-09-11 00:00:00 +0900
 categories: [Mathematics]
 tags: [linear-algebra]
+description: "Linear algebra review outline: scalar, vector, and matrix types, real and complex scalars, matrices as linear maps, composition, and conjugate transposes."
 note_type: concept
 series: linear-algebra-review
 series_order: 1

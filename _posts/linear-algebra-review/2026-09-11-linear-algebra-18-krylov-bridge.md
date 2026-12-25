@@ -9,6 +9,7 @@ published: false
 date: 2026-09-11 00:00:00 +0900
 categories: [Mathematics]
 tags: [linear-algebra]
+description: "Linear algebra review outline bridging to Krylov methods: polynomials applied to a vector, invariant subspaces, and projections that lead to Krylov spaces."
 note_type: concept
 series: linear-algebra-review
 series_order: 19

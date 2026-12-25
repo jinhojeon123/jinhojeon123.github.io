@@ -9,6 +9,7 @@ published: false
 date: 2026-09-15 00:00:00 +0900
 categories: [Numerical Methods]
 tags: [numerical-linear-algebra, cpp, trefethen-bau, projectors]
+description: "Trefethen–Bau Lecture 6 outline: orthogonal versus oblique projectors, their defining conditions, projectors from orthonormal bases, and planned C++ checks."
 note_type: numerical-method
 series: trefethen-nla
 series_order: 6

@@ -9,6 +9,7 @@ published: false
 date: 2026-09-11 00:00:00 +0900
 categories: [Mathematics]
 tags: [linear-algebra]
+description: "Linear algebra review outline: LU with pivoting, Cholesky for SPD matrices, and QR by Householder and Givens, with backward error, cost, and fill-in."
 note_type: concept
 series: linear-algebra-review
 series_order: 15

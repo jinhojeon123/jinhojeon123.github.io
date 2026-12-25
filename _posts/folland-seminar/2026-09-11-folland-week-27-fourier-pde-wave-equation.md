@@ -9,6 +9,7 @@ published: false
 date: 2026-09-11 00:00:00 +0900
 categories: [Mathematics]
 tags: [analysis, folland]
+description: "Seminar outline for Folland §8.7: the Fourier solution of the wave equation, dimension-dependent wave kernels, and the limitations that motivate distributions."
 note_type: seminar
 series: folland-seminar
 series_order: 27

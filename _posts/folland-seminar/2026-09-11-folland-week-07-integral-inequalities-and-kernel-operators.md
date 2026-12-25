@@ -9,6 +9,7 @@ published: false
 date: 2026-09-11 00:00:00 +0900
 categories: [Mathematics]
 tags: [analysis, folland]
+description: "Seminar outline for Folland §6.3: Chebyshev's inequality, Minkowski's inequality for integrals, and Lp bounds for integral kernel operators via Fubini–Tonelli."
 note_type: seminar
 series: folland-seminar
 series_order: 7

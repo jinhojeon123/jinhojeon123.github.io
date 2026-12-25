@@ -9,6 +9,7 @@ published: false
 date: 2026-09-15 00:00:00 +0900
 categories: [Numerical Methods]
 tags: [numerical-linear-algebra, cpp, trefethen-bau, conjugate-gradients]
+description: "Trefethen–Bau Lecture 38 outline: conjugate gradients for Hermitian positive definite systems as A-norm error minimization, with a planned C++ solver."
 note_type: numerical-method
 series: trefethen-nla
 series_order: 38

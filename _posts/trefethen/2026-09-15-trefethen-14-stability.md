@@ -9,6 +9,7 @@ published: false
 date: 2026-09-15 00:00:00 +0900
 categories: [Numerical Methods]
 tags: [numerical-linear-algebra, cpp, trefethen-bau, stability]
+description: "Trefethen–Bau Lecture 14 outline: forward error, backward error, and stability, their relation to conditioning, and a planned C++ backward-error measure."
 note_type: numerical-method
 series: trefethen-nla
 series_order: 14

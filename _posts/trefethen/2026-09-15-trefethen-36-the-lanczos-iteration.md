@@ -9,6 +9,7 @@ published: false
 date: 2026-09-15 00:00:00 +0900
 categories: [Numerical Methods]
 tags: [numerical-linear-algebra, cpp, trefethen-bau, the-lanczos-iteration]
+description: "Trefethen–Bau Lecture 36 outline: the three-term Lanczos recurrence for Hermitian matrices, loss of orthogonality, and ghost Ritz values in floating point."
 note_type: numerical-method
 series: trefethen-nla
 series_order: 36

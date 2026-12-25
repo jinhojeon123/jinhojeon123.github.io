@@ -9,6 +9,7 @@ published: false
 date: 2026-09-11 00:00:00 +0900
 categories: [Solvers]
 tags: [numerical-linear-algebra, iterative-methods, saad]
+description: "Saad §6.6 study outline: the symmetric Lanczos process, its three-term recurrence and tridiagonalization, breakdown, and selective reorthogonalization."
 note_type: numerical-method
 series: saad
 series_order: 8

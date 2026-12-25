@@ -9,6 +9,7 @@ published: false
 date: 2026-09-15 00:00:00 +0900
 categories: [Numerical Methods]
 tags: [numerical-linear-algebra, cpp, trefethen-bau, more-on-the]
+description: "Trefethen–Bau Lecture 5 outline: best rank-k approximation, numerical rank, and the pseudoinverse, with a planned truncated-SVD experiment in C++."
 note_type: numerical-method
 series: trefethen-nla
 series_order: 5

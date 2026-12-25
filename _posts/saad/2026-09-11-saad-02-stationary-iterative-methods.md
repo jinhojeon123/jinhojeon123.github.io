@@ -9,6 +9,7 @@ published: false
 date: 2026-09-11 00:00:00 +0900
 categories: [Solvers]
 tags: [numerical-linear-algebra, iterative-methods, saad]
+description: "Saad Ch. 4 study outline: matrix splittings, Jacobi, Gauss–Seidel, SOR, and block iterations, with spectral-radius convergence criteria."
 note_type: numerical-method
 series: saad
 series_order: 3

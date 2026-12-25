@@ -9,6 +9,7 @@ published: false
 date: 2026-09-11 00:00:00 +0900
 categories: [Mathematics]
 tags: [analysis, folland]
+description: "Seminar outline for Folland §6.5: the Riesz–Thorin interpolation theorem, its use of the Hadamard three-lines lemma, and the reduction to simple functions."
 note_type: seminar
 series: folland-seminar
 series_order: 10

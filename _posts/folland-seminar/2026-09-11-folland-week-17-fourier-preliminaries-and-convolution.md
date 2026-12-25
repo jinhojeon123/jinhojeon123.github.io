@@ -9,6 +9,7 @@ published: false
 date: 2026-09-11 00:00:00 +0900
 categories: [Mathematics]
 tags: [analysis, folland]
+description: "Seminar outline for Folland §8.1–8.2: multi-index notation, smooth cutoff functions, convolution with its support and regularity, and Young's inequality."
 note_type: seminar
 series: folland-seminar
 series_order: 17

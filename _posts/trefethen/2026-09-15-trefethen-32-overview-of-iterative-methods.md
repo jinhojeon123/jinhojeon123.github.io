@@ -9,6 +9,7 @@ published: false
 date: 2026-09-15 00:00:00 +0900
 categories: [Numerical Methods]
 tags: [numerical-linear-algebra, cpp, trefethen-bau, overview-of-iterative]
+description: "Trefethen–Bau Lecture 32 outline: direct versus iterative methods and their costs, with a planned matrix-free C++ operator for large problems."
 note_type: numerical-method
 series: trefethen-nla
 series_order: 32
