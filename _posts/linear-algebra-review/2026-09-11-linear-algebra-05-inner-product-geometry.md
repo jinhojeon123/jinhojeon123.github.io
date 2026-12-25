@@ -9,6 +9,7 @@ published: false
 date: 2026-09-11 00:00:00 +0900
 categories: [Mathematics]
 tags: [linear-algebra]
+description: "Linear algebra review outline: inner products, orthogonality, Cauchy–Schwarz, classical and modified Gram–Schmidt, adjoints, and Riesz representation."
 note_type: concept
 series: linear-algebra-review
 series_order: 6

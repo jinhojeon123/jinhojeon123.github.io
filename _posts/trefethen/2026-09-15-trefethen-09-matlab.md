@@ -9,6 +9,7 @@ published: false
 date: 2026-09-15 00:00:00 +0900
 categories: [Numerical Methods]
 tags: [numerical-linear-algebra, cpp, trefethen-bau, matlab]
+description: "Trefethen–Bau Lecture 9 outline: translating the book's MATLAB notation into C++ and Eigen, including indexing, blocks, adjoints, and storage order."
 note_type: numerical-method
 series: trefethen-nla
 series_order: 9

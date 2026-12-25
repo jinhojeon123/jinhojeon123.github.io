@@ -9,6 +9,7 @@ published: false
 date: 2026-09-11 00:00:00 +0900
 categories: [Mathematics]
 tags: [analysis, folland]
+description: "Seminar outline for Folland §7.3: representing the dual of C0(X) by complex Radon measures with the total variation norm, and vague (weak-star) convergence."
 note_type: seminar
 series: folland-seminar
 series_order: 15

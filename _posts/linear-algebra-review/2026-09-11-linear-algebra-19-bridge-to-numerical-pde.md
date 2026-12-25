@@ -9,6 +9,7 @@ published: false
 date: 2026-09-11 00:00:00 +0900
 categories: [Mathematics]
 tags: [linear-algebra]
+description: "Linear algebra review outline bridging to numerical PDE: SPD matrices from elliptic problems, FEM stiffness and mass matrices, and mesh-dependent conditioning."
 note_type: concept
 series: linear-algebra-review
 series_order: 20

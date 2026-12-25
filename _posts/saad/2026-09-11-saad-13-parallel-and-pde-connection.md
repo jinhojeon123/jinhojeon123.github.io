@@ -9,6 +9,7 @@ published: false
 date: 2026-09-11 00:00:00 +0900
 categories: [Solvers]
 tags: [numerical-linear-algebra, iterative-methods, saad]
+description: "Saad study outline linking Krylov solvers to PDE discretization and parallel computing: distributed SpMV, halo exchange, reductions, and scaling."
 note_type: numerical-method
 series: saad
 series_order: 14

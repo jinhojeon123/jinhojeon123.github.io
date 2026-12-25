@@ -9,6 +9,7 @@ published: false
 date: 2026-09-15 00:00:00 +0900
 categories: [Numerical Methods]
 tags: [numerical-linear-algebra, cpp, trefethen-bau, least-squares-problems]
+description: "Trefethen–Bau Lecture 11 outline: full-rank least squares by Householder QR, the orthogonal residual, and normal equations, with a planned C++ solver."
 note_type: numerical-method
 series: trefethen-nla
 series_order: 11

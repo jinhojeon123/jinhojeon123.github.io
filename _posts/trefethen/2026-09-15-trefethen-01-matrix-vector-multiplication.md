@@ -9,6 +9,7 @@ published: false
 date: 2026-09-15 00:00:00 +0900
 categories: [Numerical Methods]
 tags: [numerical-linear-algebra, cpp, trefethen-bau, matrix-vector-multiplication]
+description: "Trefethen–Bau Lecture 1 outline: matrix-vector products as combinations of columns, dimensions and operation counts, and a planned C++ check against Eigen."
 note_type: numerical-method
 series: trefethen-nla
 series_order: 1

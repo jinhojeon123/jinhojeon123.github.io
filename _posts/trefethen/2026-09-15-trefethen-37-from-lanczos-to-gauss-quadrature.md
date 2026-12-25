@@ -9,6 +9,7 @@ published: false
 date: 2026-09-15 00:00:00 +0900
 categories: [Numerical Methods]
 tags: [numerical-linear-algebra, cpp, trefethen-bau, from-lanczos-to]
+description: "Trefethen–Bau Lecture 37 outline: how the Lanczos tridiagonal matrix yields Gauss quadrature nodes and weights, and its link to spectral measures."
 note_type: numerical-method
 series: trefethen-nla
 series_order: 37

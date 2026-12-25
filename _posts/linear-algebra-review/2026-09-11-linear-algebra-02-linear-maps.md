@@ -9,6 +9,7 @@ published: false
 date: 2026-09-11 00:00:00 +0900
 categories: [Mathematics]
 tags: [linear-algebra]
+description: "Linear algebra review outline: linear maps, kernel and image, matrix representations, change of basis, and dual spaces with dual bases and transposes."
 note_type: concept
 series: linear-algebra-review
 series_order: 3

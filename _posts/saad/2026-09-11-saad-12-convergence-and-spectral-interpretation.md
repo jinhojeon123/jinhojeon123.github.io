@@ -9,6 +9,7 @@ published: false
 date: 2026-09-11 00:00:00 +0900
 categories: [Solvers]
 tags: [numerical-linear-algebra, iterative-methods, saad]
+description: "Saad study outline on Krylov convergence: polynomial residual bounds, nonnormality and the field of values, and why eigenvalues alone may be insufficient."
 note_type: numerical-method
 series: saad
 series_order: 13

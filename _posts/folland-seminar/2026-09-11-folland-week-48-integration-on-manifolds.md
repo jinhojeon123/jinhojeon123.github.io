@@ -9,6 +9,7 @@ published: false
 date: 2026-09-11 00:00:00 +0900
 categories: [Mathematics]
 tags: [analysis, folland]
+description: "Seminar outline for Folland §11.4: smooth densities, Riemannian volume, Haar measure on Lie groups, differential forms and orientation, and intrinsic Lp."
 note_type: seminar
 series: folland-seminar
 series_order: 48

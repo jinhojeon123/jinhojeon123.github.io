@@ -9,6 +9,7 @@ published: false
 date: 2026-09-11 00:00:00 +0900
 categories: [Mathematics]
 tags: [linear-algebra]
+description: "Linear algebra review outline: vector norms, induced 1-, 2-, and infinity norms, the Frobenius norm, submultiplicativity, and spectral radius."
 note_type: concept
 series: linear-algebra-review
 series_order: 13

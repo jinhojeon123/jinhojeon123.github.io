@@ -9,6 +9,7 @@ published: false
 date: 2026-09-11 00:00:00 +0900
 categories: [Mathematics]
 tags: [analysis, folland]
+description: "Seminar outline for Folland §6.5: Marcinkiewicz interpolation for sublinear operators, from weak-type endpoint bounds via distribution functions."
 note_type: seminar
 series: folland-seminar
 series_order: 11

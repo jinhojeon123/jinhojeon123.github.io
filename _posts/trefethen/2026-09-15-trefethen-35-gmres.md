@@ -9,6 +9,7 @@ published: false
 date: 2026-09-15 00:00:00 +0900
 categories: [Numerical Methods]
 tags: [numerical-linear-algebra, cpp, trefethen-bau, gmres]
+description: "Trefethen–Bau Lecture 35 outline: GMRES as residual minimization through a small Hessenberg least-squares problem, breakdown, and restart."
 note_type: numerical-method
 series: trefethen-nla
 series_order: 35

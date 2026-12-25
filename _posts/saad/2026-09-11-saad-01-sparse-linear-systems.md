@@ -9,6 +9,7 @@ published: false
 date: 2026-09-11 00:00:00 +0900
 categories: [Solvers]
 tags: [numerical-linear-algebra, iterative-methods, saad]
+description: "Saad Ch. 3 study outline: sparse matrices, sparsity patterns, COO, CSR, and CSC storage, graph representations, reorderings, and matrix-vector cost."
 note_type: numerical-method
 series: saad
 series_order: 2

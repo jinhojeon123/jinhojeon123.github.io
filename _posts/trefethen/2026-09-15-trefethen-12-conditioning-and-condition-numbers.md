@@ -9,6 +9,7 @@ published: false
 date: 2026-09-15 00:00:00 +0900
 categories: [Numerical Methods]
 tags: [numerical-linear-algebra, cpp, trefethen-bau, conditioning-and-condition]
+description: "Trefethen–Bau Lecture 12 outline: absolute and relative condition numbers as properties of a problem, singular values, and planned perturbation tests."
 note_type: numerical-method
 series: trefethen-nla
 series_order: 12

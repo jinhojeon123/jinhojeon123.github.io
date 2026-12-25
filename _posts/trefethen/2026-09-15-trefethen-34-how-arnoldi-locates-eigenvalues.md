@@ -9,6 +9,7 @@ published: false
 date: 2026-09-15 00:00:00 +0900
 categories: [Numerical Methods]
 tags: [numerical-linear-algebra, cpp, trefethen-bau, how-arnoldi-locates]
+description: "Trefethen–Bau Lecture 34 outline: how Arnoldi finds eigenvalues through Ritz values and Krylov polynomials, and why Ritz residuals judge convergence."
 note_type: numerical-method
 series: trefethen-nla
 series_order: 34

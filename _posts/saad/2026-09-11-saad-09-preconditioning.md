@@ -9,6 +9,7 @@ published: false
 date: 2026-09-11 00:00:00 +0900
 categories: [Solvers]
 tags: [numerical-linear-algebra, iterative-methods, saad]
+description: "Saad Ch. 9 study outline: left, right, and split preconditioning, what makes a good preconditioner, preconditioned CG and GMRES, and flexible GMRES."
 note_type: numerical-method
 series: saad
 series_order: 10

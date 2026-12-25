@@ -9,6 +9,7 @@ published: false
 date: 2026-09-15 00:00:00 +0900
 categories: [Numerical Methods]
 tags: [numerical-linear-algebra, cpp, trefethen-bau, orthogonal-vectors-and]
+description: "Trefethen–Bau Lecture 2 outline: complex inner products, the conjugate transpose, and unitary matrices, with a planned C++ test of norm preservation."
 note_type: numerical-method
 series: trefethen-nla
 series_order: 2

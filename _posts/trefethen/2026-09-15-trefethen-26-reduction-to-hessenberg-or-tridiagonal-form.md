@@ -9,6 +9,7 @@ published: false
 date: 2026-09-15 00:00:00 +0900
 categories: [Numerical Methods]
 tags: [numerical-linear-algebra, cpp, trefethen-bau, reduction-to-hessenberg]
+description: "Trefethen–Bau Lecture 26 outline: two-sided Householder reduction to Hessenberg or Hermitian tridiagonal form, with a planned C++ implementation."
 note_type: numerical-method
 series: trefethen-nla
 series_order: 26

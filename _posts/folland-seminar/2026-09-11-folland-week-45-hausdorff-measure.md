@@ -9,6 +9,7 @@ published: false
 date: 2026-09-11 00:00:00 +0900
 categories: [Mathematics]
 tags: [analysis, folland]
+description: "Seminar outline for Folland §11.2: Hausdorff outer measures, Borel measurability, Hausdorff dimension, Lipschitz bounds, and bi-Lipschitz invariance."
 note_type: seminar
 series: folland-seminar
 series_order: 45

@@ -9,6 +9,7 @@ published: false
 date: 2026-09-11 00:00:00 +0900
 categories: [Mathematics]
 tags: [analysis, folland]
+description: "Seminar outline for Folland §8.4: Dirichlet and Fejér kernels, Cesàro summability and Fejér's theorem, and Abel summability with the Poisson kernel."
 note_type: seminar
 series: folland-seminar
 series_order: 22

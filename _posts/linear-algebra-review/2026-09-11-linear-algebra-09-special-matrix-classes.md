@@ -9,6 +9,7 @@ published: false
 date: 2026-09-11 00:00:00 +0900
 categories: [Mathematics]
 tags: [linear-algebra]
+description: "Linear algebra review outline: symmetric, Hermitian, unitary, normal, and positive definite matrices, quadratic forms, and nonnormality."
 note_type: concept
 series: linear-algebra-review
 series_order: 10

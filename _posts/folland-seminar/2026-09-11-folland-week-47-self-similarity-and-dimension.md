@@ -9,6 +9,7 @@ published: false
 date: 2026-09-11 00:00:00 +0900
 categories: [Mathematics]
 tags: [analysis, folland]
+description: "Seminar outline for Folland §11.3: iterated similarity systems, invariant compact sets, the open set condition, and the dimension of self-similar sets."
 note_type: seminar
 series: folland-seminar
 series_order: 47

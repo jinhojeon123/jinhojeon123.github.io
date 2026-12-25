@@ -9,6 +9,7 @@ published: false
 date: 2026-09-11 00:00:00 +0900
 categories: [Solvers]
 tags: [numerical-linear-algebra, iterative-methods, saad]
+description: "Saad §6.7 study outline: conjugate gradients, A-conjugate directions, Krylov minimization, condition-number bounds, and eigenvalue clustering."
 note_type: numerical-method
 series: saad
 series_order: 9

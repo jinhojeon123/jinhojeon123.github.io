@@ -9,6 +9,7 @@ published: false
 date: 2026-09-11 00:00:00 +0900
 categories: [Mathematics]
 tags: [linear-algebra]
+description: "Linear algebra review outline: equivalence relations, quotient spaces, and the first isomorphism theorem, with a link to almost-everywhere equivalence."
 note_type: concept
 series: linear-algebra-review
 series_order: 5
