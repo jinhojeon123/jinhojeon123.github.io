@@ -229,7 +229,7 @@ is the condition number of the sum. If all terms have the same sign, $\kappa=1$.
 
 ### Neumaier (1974)
 
-Kahan's correction can fail when the next term is larger than the partial sum. Neumaier's variant compares the **partial sum before the addition**, `t`, with the new term, and recovers the lost part from the smaller of the two. The corrections are added separately and applied once at the end.
+Kahan's correction can fail when the next term is larger than the partial sum. Neumaier's Algorithm IV, which he calls the improved Kahan–Babuška method, compares the **partial sum before the addition**, `t`, with the new term, and recovers the lost part from the smaller of the two. The corrections are added separately and applied once at the end.
 
 ```python
 def neumaier_sum(x: list[float]) -> float:
@@ -254,7 +254,13 @@ $$
 \qquad \gamma_k=\frac{ku}{1-ku}.
 $$
 
-For $s\ne0$ the relative error is therefore at most $u+\gamma_{n-1}^2\kappa$. The condition number is multiplied by about $n^2u^2$ instead of $3u$. The result is as if computed in twice the working precision and then rounded, so it is still not exact: for $\kappa$ near $1/(n^2u^2)$ or larger there is no guarantee. `neumaier_sum([1.0, 1e100, 1.0, -1e100])` returns `2.0`, but `neumaier_sum([1e100, 1e50, 1.0, -1e50, -1e100])` returns `0.0` instead of 1.
+Neumaier's own bound (IV,12) has the same form. For $nu\le\tfrac13$,
+
+$$
+|\hat s-s|\le u|s|+u^2\left(\tfrac34n^2+n\right)\sum_{i=1}^n|x_i| .
+$$
+
+By the first bound, for $s\ne0$ the relative error is at most $u+\gamma_{n-1}^2\kappa$. The condition number is multiplied by about $n^2u^2$ instead of $3u$. The result is as if computed in twice the working precision and then rounded, so it is still not exact: for $\kappa$ near $1/(n^2u^2)$ or larger there is no guarantee. `neumaier_sum([1.0, 1e100, 1.0, -1e100])` returns `2.0`, but `neumaier_sum([1e100, 1e50, 1.0, -1e50, -1e100])` returns `0.0` instead of 1.
 
 Both functions require finite inputs. An infinite input makes the correction `inf - inf`, so they can return NaN even when the ordinary sum is infinite.
 
@@ -357,4 +363,5 @@ The counters are exact because Python integers have no fixed width. In C++, a si
 
 - [Goldberg, What Every Computer Scientist Should Know About Floating-Point Arithmetic](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html): review of representation, rounding, cancellation, and compensated summation.
 - [Ogita–Rump–Oishi, Accurate Sum and Dot Product](https://www.tuhh.de/ti3/paper/rump/OgRuOi05.pdf): review of the distinction between TwoSum, error-free transformations, and summation error.
+- [Neumaier, Rundungsfehleranalyse einiger Verfahren zur Summation endlicher Summen](https://arnold-neumaier.at/scan/01.pdf), ZAMM 54 (1974), 39–51: Algorithm IV (IV,1), the exactness of its inner subtraction (Satz 2), and its error bound (IV,12). In German.
 - [Hallman–Ipsen, Precision-aware Deterministic and Probabilistic Error Bounds for Floating Point Summation](https://arxiv.org/abs/2203.15928): the constant in the error bound for the sum returned by Kahan summation (Corollary 4.2, Remark 4.3).
