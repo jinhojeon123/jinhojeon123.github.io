@@ -248,6 +248,7 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - _posts/measure-theory/README.md
+  - nla/
   - tools
   - README.md
   - LICENSE
