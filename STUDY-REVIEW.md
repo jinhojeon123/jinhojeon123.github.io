@@ -9,7 +9,7 @@ toc: true
 Review date: 2026-09-11. All 14 existing posts, archived fragments, and project/navigation documents were reviewed. Core proofs, assumptions, intermediate steps, and representative counterexamples were preserved, while repetitive explanations, duplicate roadmaps, and routine calculation examples were reduced. Mathematical claims needing revision were marked in place with `[Correction required]` or `[Suggested addition]`.
 
 - Section/element classifications: A 350 · B 42 · C 23. [Complete decision table]({% link study-review/section-decisions.md %})
-- Remaining corrections/additions: 61 — High 31, Medium 25, Low 5, including one archived fragment.
+- Remaining corrections/additions: 52 — High 26, Medium 21, Low 5, including one archived fragment. The review recorded 61; the nine for the IEEE 754 note were [resolved on 2026-12-25](#resolved-corrections).
 - New outlines: Folland Weeks 05–48 (44), Linear Algebra (20), and Saad (15). Definitions, proofs, derivations, and examples were left unwritten.
 - [Complete study roadmap]({% link STUDY-ROADMAP.md %})
 
@@ -23,7 +23,7 @@ Review date: 2026-09-11. All 14 existing posts, archived fragments, and project/
 | [2026-07-26-folland-constructing-lebesgue-measure]({% link _posts/measure-theory/2026-07-26-folland-constructing-lebesgue-measure.md %}) | 48 / 0 / 2 | Core structure preserved; correction/addition annotations: 0 items. |
 | [2026-07-27-folland-product-measurable-spaces]({% link _posts/measure-theory/2026-07-27-folland-product-measurable-spaces.md %}) | 39 / 0 / 2 | Core structure preserved; correction/addition annotations: 0 items. |
 | [2026-07-28-folland-cantor-set-and-completion]({% link _posts/measure-theory/2026-07-28-folland-cantor-set-and-completion.md %}) | 36 / 0 / 1 | Core structure preserved; correction/addition annotations: 0 items. |
-| [2025-07-18-ieee754-errors-and-algorithms]({% link _posts/2025-07-18-ieee754-errors-and-algorithms.md %}) | 8 / 2 / 3 | Core structure preserved; correction/addition annotations: 9 items. |
+| [2025-07-18-ieee754-errors-and-algorithms]({% link _posts/2025-07-18-ieee754-errors-and-algorithms.md %}) | 8 / 2 / 3 | Core structure preserved; correction/addition annotations: 0 items (9 resolved on 2026-12-25). |
 | [2026-01-10-epsilon-optimal-cost-scaling-mcmf]({% link _posts/2026-01-10-epsilon-optimal-cost-scaling-mcmf.md %}) | 9 / 1 / 2 | Core structure preserved; correction/addition annotations: 7 items. |
 | [2026-01-23-bertsimas-linear-optimization-ch1-1]({% link _posts/2026-01-23-bertsimas-linear-optimization-ch1-1.md %}) | 5 / 0 / 0 | Core structure preserved; correction/addition annotations: 1 item. |
 | [2026-02-04-steepest-descent-spd-convergence]({% link _posts/2026-02-04-steepest-descent-spd-convergence.md %}) | 11 / 7 / 1 | Core structure preserved; correction/addition annotations: 18 items. |
@@ -58,55 +58,30 @@ Review date: 2026-09-11. All 14 existing posts, archived fragments, and project/
 - [Saad, Iterative Methods for Sparse Linear Systems (2nd ed.)](https://www-users.cse.umn.edu/~saad/IterMethBook_2ndEd.pdf) — §5.3.1 / Theorem 5.9, §6.7, §6.11.3 / Theorem 6.29: checked the hypotheses for SD energy contraction and CG orthogonality/polynomial bounds.
 - [Goldberg, What Every Computer Scientist Should Know About Floating-Point Arithmetic](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html) — reviewed number formats, cancellation, the rounding model, and Kahan summation.
 - [Ogita–Rump–Oishi, Accurate Sum and Dot Product](https://www.tuhh.de/ti3/paper/rump/OgRuOi05.pdf) — checked the distinction between TwoSum/error-free transformations and compensated summation.
+- [Hallman–Ipsen, Precision-aware Deterministic and Probabilistic Error Bounds for Floating Point Summation](https://arxiv.org/abs/2203.15928) — Corollary 4.2 and Remark 4.3: checked the constant in the Kahan summation bound (added 2026-12-25).
 - [Goldberg–Tarjan, Finding Minimum-Cost Circulations by Successive Approximation](https://www.cs.princeton.edu/research/techreps/634) — verified the authors, title, and direct reference for the cost-scaling paper.
 - [Goldberg–Tardos–Tarjan, Network Flow Algorithms](https://www.cs.cornell.edu/~eva/Network.Flow.Algorithms.pdf) — §§3.2–3.4, Theorem 3.2.1: checked integral costs, epsilon-optimal circulations, and the exact-optimality threshold.
 - [Wiley publisher catalogue — edition and chapter order](https://www.wiley-vch.de/en?isbn=9780471317166&option=com_eshop&view=product)
 - [Gerald B. Folland author errata — printing distinction](https://sites.math.washington.edu/~folland/)
 - G. B. Folland, *Real Analysis: Modern Techniques and Their Applications*, 2nd ed., Wiley, 1999, Contents pp. xiii–xiv (chapter order corroborated by the publisher catalogue above)
 
+## Resolved corrections
+
+The numbers are those of the original list. Items 01–05 and 32–35 all concern [2025-07-18-ieee754-errors-and-algorithms.md]({% link _posts/2025-07-18-ieee754-errors-and-algorithms.md %}) and were resolved on 2026-12-25. The error bounds are cited from the sources, not proved in the note.
+
+- **01, absorption:** replaced the fixed threshold with a condition on $\operatorname{ulp}(x)$, including ties and powers of two, with counterexamples in both directions.
+- **02, loss of significance:** corrected the denominator sign of $f_2$ and added the domain $x\ge0$ and the rationalization step.
+- **03, Kahan:** separated TwoSum from Kahan summation, repaired the code, and stated the absolute and relative error bounds.
+- **04, Neumaier:** corrected the magnitude comparison and the correction sign, and stated the bound with its assumptions.
+- **05, superaccumulator:** corrected the bit weights and the bin range, and added integer counters, carry propagation, a single final rounding, and a policy for infinities and NaN.
+- **32, representation:** limited the scope to binary32/binary64 and separated normal, subnormal, zero, and special values.
+- **33, error definitions:** required $x\ne0$ and fixed the rounding mode and the machine-epsilon/unit-roundoff convention.
+- **34, error taxonomy:** separated truncation, rounding, and error magnification, and completed overflow and underflow.
+- **35, Decimal experiment:** separated 50-digit Decimal from binary64, added a binary64 experiment, and located the cause of the cancellation.
+
 ## Remaining corrections
 
-The author will carry out the revisions and write the proofs listed below. Empty outlines were not counted as errors; only issues in existing claims and additions needed for reconstruction were recorded.
-
-### 01. High — false sufficient condition
-
-- Location: [2025-07-18-ieee754-errors-and-algorithms.md]({% link _posts/2025-07-18-ieee754-errors-and-algorithms.md %}) — 2.2 Absorption
-- Issue type: false sufficient condition
-- Current issue: The text claims that $|x-y|>2^{52}$ alone causes the smaller term to disappear.
-- Required revision: Specify the signs and representability of $x,y$, and reformulate the condition using ulps and rounding intervals. Check a counterexample where the current inequality holds but the sum changes.
-- Priority: High
-
-### 02. High — formula / code mismatch
-
-- Location: [2025-07-18-ieee754-errors-and-algorithms.md]({% link _posts/2025-07-18-ieee754-errors-and-algorithms.md %}) — 2.2 Loss of significance
-- Issue type: formula / code mismatch
-- Current issue: The two displayed formulas are not equal, and $f_2$ in the code below uses a plus sign in the denominator.
-- Required revision: Correct the denominator sign by comparing the text with the code, and verify the admissible domain and the key intermediate rationalization step.
-- Priority: High
-
-### 03. High — algorithm identity / incomplete code / error bound
-
-- Location: [2025-07-18-ieee754-errors-and-algorithms.md]({% link _posts/2025-07-18-ieee754-errors-and-algorithms.md %}) — 3 Kahan Two Sum
-- Issue type: algorithm identity / incomplete code / error bound
-- Current issue: The heading confuses TwoSum with Kahan compensated summation. The function below has invalid Python type annotations and no return statement. The claim $O(n\epsilon)$ does not identify the error being bounded.
-- Required revision: Check the algorithm name and output contract, and correct the annotations and return statement. Compare the error statement with the source, including rounding assumptions, unit roundoff, input magnitudes, and cancellation.
-- Priority: High
-
-### 04. High — incorrect compensation update / syntax
-
-- Location: [2025-07-18-ieee754-errors-and-algorithms.md]({% link _posts/2025-07-18-ieee754-errors-and-algorithms.md %}) — 3 Neumaier
-- Issue type: incorrect compensation update / syntax
-- Current issue: The magnitude comparison uses total instead of the partial sum $t$, and the correction in the first branch subtracts $x\_ele$. The type annotations are also invalid Python syntax.
-- Required revision: Compare the formula with Neumaier's original magnitude condition and correction signs. Test both branches, severe cancellation, and exactly representable small-integer sums, and specify the norm, scale, and assumptions of the error claim.
-- Priority: High
-
-### 05. High — bit weights / range / special values / exactness
-
-- Location: [2025-07-18-ieee754-errors-and-algorithms.md]({% link _posts/2025-07-18-ieee754-errors-and-algorithms.md %}) — 3 Superaccumulator
-- Issue type: bit weights / range / special values / exactness
-- Current issue: Subnormal bit weights are shifted by one position, and the default bin exponent range truncates the lower binary64 positions. Infinity is returned immediately without checking its sign or a later NaN.
-- Required revision: Verify the bit-to-exponent mapping for normal and subnormal numbers and the full exponent range required. Design integer accumulation, carry propagation, final rounding, the ±infinity/NaN policy, and the return contract, then check boundary values.
-- Priority: High
+The author will carry out the revisions and write the proofs listed below. Empty outlines were not counted as errors; only issues in existing claims and additions needed for reconstruction were recorded. Numbers of resolved items are not reused.
 
 ### 06. High — incorrect objective / missing constraints
 
@@ -315,38 +290,6 @@ The author will carry out the revisions and write the proofs listed below. Empty
 - Current issue: Conditions on $\Omega$, the quantifier on $i$, and the meaning of $D_i$ are missing.
 - Required revision: Specify that $\Omega\subset\mathbb R^n$ is open, quantify over all $i=1,\ldots,n$, and identify distributional/weak derivatives. Keep this location as a preview and develop the actual definition and proof in the later §9.3 study.
 - Priority: High
-
-### 32. Medium — missing cases / format scope
-
-- Location: [2025-07-18-ieee754-errors-and-algorithms.md]({% link _posts/2025-07-18-ieee754-errors-and-algorithms.md %}) — 1.1–1.2 IEEE 754 representation
-- Issue type: missing cases / format scope
-- Current issue: The expression applies only to normal numbers but is presented as a representation of every IEEE 754 value. The text also fails to distinguish language type names float/double from IEEE formats.
-- Required revision: State the scope as binary32/binary64, then distinguish the normal exponent range, subnormal numbers, zero, and special values. Distinguish fraction bits from significand precision in the table.
-- Priority: Medium
-
-### 33. Medium — missing domain / ambiguous notation
-
-- Location: [2025-07-18-ieee754-errors-and-algorithms.md]({% link _posts/2025-07-18-ieee754-errors-and-algorithms.md %}) — 2.1 Error definitions
-- Issue type: missing domain / ambiguous notation
-- Current issue: Relative error does not exclude $x=0$, and machine epsilon in the heading is undefined.
-- Required revision: State the roles of the exact and rounded values, require $x\ne0$, specify the rounding mode, and define the machine-epsilon/unit-roundoff convention.
-- Priority: Medium
-
-### 34. Medium — conceptual distinction
-
-- Location: [2025-07-18-ieee754-errors-and-algorithms.md]({% link _posts/2025-07-18-ieee754-errors-and-algorithms.md %}) — 2.2 Error taxonomy
-- Issue type: conceptual distinction
-- Current issue: Truncation error is restricted to cutting off decimal digits, and the distinction between computation error and rounding error is unclear.
-- Required revision: Distinguish approximation/truncation, representation/rounding, and error amplification due to conditioning. Complete the discussion of overflow and underflow.
-- Priority: Medium
-
-### 35. Medium — pedagogical gap
-
-- Location: [2025-07-18-ieee754-errors-and-algorithms.md]({% link _posts/2025-07-18-ieee754-errors-and-algorithms.md %}) — 2.2 Decimal experiment
-- Issue type: pedagogical gap
-- Current issue: The 50-digit Decimal experiment could be read as a direct IEEE binary64 experiment, and the cause of cancellation is not explained.
-- Required revision: Distinguish Decimal precision from binary64 precision, and identify where rounding errors in the square roots become relatively large after subtraction.
-- Priority: Medium
 
 ### 36. Medium — algorithm classification / missing invariant
 

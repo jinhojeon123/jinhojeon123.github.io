@@ -6,9 +6,9 @@
     {
       "original_path": "_posts/2025-07-18-ieee754-errors-and-algorithms.md",
       "current_path": "_posts/2025-07-18-ieee754-errors-and-algorithms.md",
-      "body_sha256": "8b21c8e05e48a310920381ce1fa59c1a1155949f12404a4b23d9f7a1034b5e01",
+      "body_sha256": "ab677fa055a682bac67abc1fc4bf81f387273a119eb74d15f4203fd7051fb290",
       "original_file_sha256": "41a76bc926b165ce9e57846a60c329914fca7747c208ab24e4d437d8272f277f",
-      "body_lf_sha256": "8b21c8e05e48a310920381ce1fa59c1a1155949f12404a4b23d9f7a1034b5e01",
+      "body_lf_sha256": "ab677fa055a682bac67abc1fc4bf81f387273a119eb74d15f4203fd7051fb290",
       "revision_history": [
         {
           "date": "2026-09-11",
@@ -21,9 +21,15 @@
           "previous_commit": "fa75c5954e2a9684dca64fdc661aa01a3e48cd16",
           "body_sha256": "2243a0dc15a4c871be9f1996e60d1feabe17a27ac552ba01582bad88218bf943",
           "body_lf_sha256": "2243a0dc15a4c871be9f1996e60d1feabe17a27ac552ba01582bad88218bf943"
+        },
+        {
+          "date": "2026-12-25",
+          "previous_commit": "b2adc4f2406ebb6d88925c612a5bfb530bc75152",
+          "body_sha256": "8b21c8e05e48a310920381ce1fa59c1a1155949f12404a4b23d9f7a1034b5e01",
+          "body_lf_sha256": "8b21c8e05e48a310920381ce1fa59c1a1155949f12404a4b23d9f7a1034b5e01"
         }
       ],
-      "revision_note": "2026-09-11: User-requested A/B/C pruning; preserve core proofs, assumptions and code; flag mathematical issues in place without completing new study content. See STUDY-REVIEW.md and study-review/section-decisions.md. 2026-09-20: User-requested English translation of Korean prose and review annotations. Mathematical expressions, URLs, metadata, correction status, and executable code preserved; three Korean MATLAB comments translated in the CG note."
+      "revision_note": "2026-09-11: User-requested A/B/C pruning; preserve core proofs, assumptions and code; flag mathematical issues in place without completing new study content. See STUDY-REVIEW.md and study-review/section-decisions.md. 2026-09-20: User-requested English translation of Korean prose and review annotations. Mathematical expressions, URLs, metadata, correction status, and executable code preserved; three Korean MATLAB comments translated in the CG note. 2026-12-25: Resolve the nine review annotations: correct the representation, error definitions, absorption condition, cancellation example, Kahan/TwoSum, Neumaier, and superaccumulator text and code. See STUDY-REVIEW.md."
     },
     {
       "original_path": "_posts/2026-01-10-epsilon-optimal-cost-scaling-mcmf.md",
